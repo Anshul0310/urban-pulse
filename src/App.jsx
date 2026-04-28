@@ -13,12 +13,15 @@ function App() {
     setLogs(prev => [...prev, { ...log, time: new Date().toLocaleTimeString() }]);
   };
 
-  const handleMediaUpload = async (mediaBase64, mimeType) => {
+  const handleMediaUpload = async (mediaBase64, mimeType, cameraLocation = "Unknown", cameraCoords = null) => {
     setIncidentData(null); // Reset
     addLog({ type: 'info', message: 'New incident media received.' });
     
-    const result = await processIncidentMedia(mediaBase64, mimeType, addLog);
+    const result = await processIncidentMedia(mediaBase64, mimeType, cameraLocation, addLog);
     if (result) {
+      if (cameraCoords) {
+        result.coords = cameraCoords;
+      }
       setIncidentData(result);
     }
   };

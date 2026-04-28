@@ -32,12 +32,12 @@ const CenterMap = ({ incidentData }) => {
     "Indiranagar": [12.9784, 77.6408],
   };
 
-  const center = incidentData && locationCoords[incidentData.location] 
-    ? locationCoords[incidentData.location] 
-    : defaultCenter;
+  const center = incidentData && incidentData.coords 
+    ? incidentData.coords 
+    : (incidentData && locationCoords[incidentData.location] ? locationCoords[incidentData.location] : defaultCenter);
 
   return (
-    <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       <div className="panel-header" style={{ borderBottom: '1px solid var(--border-glass)' }}>
         <MapIcon size={20} color="var(--accent-green)" />
         <span className="gradient-text">Live Crisis Map</span>

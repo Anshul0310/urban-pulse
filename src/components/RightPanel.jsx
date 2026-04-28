@@ -22,7 +22,7 @@ const RightPanel = ({ logs }) => {
   };
 
   return (
-    <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column' }}>
+    <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       <div className="panel-header">
         <Cpu size={20} color="var(--accent-purple)" />
         Agent Event Log
